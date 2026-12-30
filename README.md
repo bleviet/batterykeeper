@@ -30,3 +30,7 @@ The app reads sensors only while its panel is open.
 `BatteryKeeper --snapshot <folder>` renders the panel with sample data to PNG files.
 
 The preference mechanism was learned from the open-source projects batt and ampere; no code was copied.
+
+## License
+
+[MIT](LICENSE)
