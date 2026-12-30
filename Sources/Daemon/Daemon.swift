@@ -59,13 +59,13 @@ final class Daemon {
         if stored.policy != before { save() }
 
         status.error = nil
+        status.target = d.target // verify() compares against it.
         applyLimit(d.target, now: now)
         applyAwake(d)
 
         status.settings = stored.settings
         status.topUp = stored.policy.topUp
         status.heatHold = stored.policy.heatHold
-        status.target = d.target
         status.awake = d.awake
 
         if now.timeIntervalSince1970 - (status.history.last?.t ?? 0) >= 295 {
@@ -99,7 +99,8 @@ final class Daemon {
             for delay in [3.0, 20.0] {
                 DispatchQueue.main.asyncAfter(deadline: .now() + delay) { [weak self] in self?.verify(target) }
             }
-        } else if now.timeIntervalSince(lastVerified) > 300 {
+        } else if status.registered != wanted.limit || now.timeIntervalSince(lastVerified) > 300 {
+            // macOS can take minutes to register a limit, for example until the charger is connected.
             verify(target)
         }
     }
