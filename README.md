@@ -3,7 +3,7 @@
 A small menu bar app that lets a MacBook run plugged in around the clock, for example as a CI node.
 
 - Limits charging to 50–100%. Drag the marker on the battery.
-- Keeps the Mac awake while plugged in, optionally with the lid closed, and for 10 minutes after power loss.
+- Keeps the Mac awake while plugged in, optionally with the lid closed and the display off, and for 10 minutes after power loss.
 - Optionally stays awake on battery too, until 20% charge or 45 °C.
 - Pauses charging while the battery is hot (38 °C, resumes at 35 °C).
 - Charges to 100% once when you need it.

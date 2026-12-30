@@ -82,3 +82,11 @@ struct Telemetry {
         return t
     }
 }
+
+/// A yes/no property of the kernel's power management, such as SleepDisabled or AppleClamshellState.
+func powerFlag(_ name: String) -> Bool {
+    let root = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
+    guard root != 0 else { return false }
+    defer { IOObjectRelease(root) }
+    return IORegistryEntryCreateCFProperty(root, name as CFString, kCFAllocatorDefault, 0)?.takeRetainedValue() as? Bool ?? false
+}

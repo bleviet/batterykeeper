@@ -4,6 +4,7 @@ import IOKit.ps
 final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let io = DispatchQueue(label: "batterykeeper.io", qos: .userInitiated)
+    private let lid = LidWatcher()
     private var popover: NSPopover?
     private var panel: PanelController?
     private var timer: Timer?
@@ -15,7 +16,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         item.button?.action = #selector(toggle)
         refreshIcon()
         if CommandLine.arguments.contains("--open") { DispatchQueue.main.async { self.toggle() } }
-        // While the panel is closed this notification is the only thing that wakes the app.
+        // While the panel is closed only this notification and the lid wake the app.
         let context = Unmanaged.passUnretained(self).toOpaque()
         if let source = IOPSNotificationCreateRunLoopSource({ ctx in
             Unmanaged<AppDelegate>.fromOpaque(ctx!).takeUnretainedValue().refreshIcon()

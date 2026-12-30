@@ -144,13 +144,7 @@ final class Daemon {
         if d.disableSleep, !status.sleepDisabled { status.error = "macOS did not disable lid sleep" }
     }
 
-    private static var sleepDisabled: Bool {
-        let root = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
-        guard root != 0 else { return false }
-        defer { IOObjectRelease(root) }
-        return IORegistryEntryCreateCFProperty(root, "SleepDisabled" as CFString, kCFAllocatorDefault, 0)?
-            .takeRetainedValue() as? Bool ?? false
-    }
+    private static var sleepDisabled: Bool { powerFlag("SleepDisabled") }
 
     // MARK: Requests
 
